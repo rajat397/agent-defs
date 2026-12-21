@@ -1,0 +1,29 @@
+AGENT DEFINITIONS VERSION CONTROL
+=================================
+
+This directory is a git repository holding every opencode agent definition.
+The live files ARE the repo - there is no copy to drift out of sync.
+
+Every edit should be one commit:
+  git add -A && git commit -m "frontend-engineer: add component-source routing"
+
+ROLLBACK TO A PREVIOUS STABLE VERSION
+------------------------------------
+1. See history:        git log --oneline
+2. See what a tag was:  git show <tag> --stat
+3. Roll back everything to a tag (keeps history, restores files):
+        git checkout <tag> -- .
+        git commit -m "rollback to <tag>"
+   Or inspect a single agent first:
+        git diff <tag> -- frontend-engineer.md
+   Or restore one file:
+        git checkout <tag> -- frontend-engineer.md
+
+BASELINE
+--------
+Tag `baseline-2026-12-22` is the first commit: all 15 agents as they were
+before versioning started. That is the known-good fallback.
+
+NOTE: opencode loads every .md file placed directly in this directory as an
+agent. Do not add README.md or other .md files here - use .txt or a
+subdirectory for notes.
